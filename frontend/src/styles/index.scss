@@ -1,0 +1,164 @@
+@use './variables.scss' as *;
+@use './reset.scss' as *;
+
+:root {
+  --app-color-primary: #{$color-primary};
+  --app-color-primary-soft: #{$color-primary-soft};
+  --app-color-success: #{$color-success};
+  --app-color-warning: #{$color-warning};
+  --app-color-danger: #{$color-danger};
+
+  --app-text-primary: #{$text-primary};
+  --app-text-secondary: #{$text-secondary};
+
+  --app-border-color: #{$border-color};
+  --app-bg-page: #{$bg-page};
+  --app-bg-card: #{$bg-card};
+
+  --app-radius-button: #{$radius-button};
+  --app-radius-card: #{$radius-card};
+  --app-radius-dialog: #{$radius-dialog};
+
+  --app-padding-card: #{$padding-card};
+  --app-gap-module: #{$gap-module};
+  --app-shadow-card: #{$shadow-card};
+
+  --el-color-primary: #{$color-primary};
+  --el-color-success: #{$color-success};
+  --el-color-warning: #{$color-warning};
+  --el-color-danger: #{$color-danger};
+  --el-text-color-primary: #{$text-primary};
+  --el-text-color-regular: #{$text-primary};
+  --el-text-color-secondary: #{$text-secondary};
+  --el-border-color: #{$border-color};
+  --el-border-radius-base: #{$radius-button};
+  --el-font-family: #{$font-family-base};
+}
+
+#app {
+  height: 100%;
+}
+
+.app-page {
+  padding: var(--app-gap-module);
+}
+
+.app-card {
+  border-radius: var(--app-radius-card);
+}
+
+.app-search-card {
+  background: var(--app-color-primary-soft);
+  border: 1px solid var(--app-border-color);
+}
+
+.app-page-title {
+  font-size: #{$font-size-title};
+  font-weight: 700;
+  color: var(--app-text-primary);
+}
+
+.app-section-title {
+  font-size: #{$font-size-subtitle};
+  font-weight: 600;
+  color: var(--app-text-primary);
+}
+
+.app-text-secondary {
+  color: var(--app-text-secondary);
+}
+
+.app-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.app-card-title {
+  font-size: #{$font-size-subtitle};
+  font-weight: 700;
+  color: var(--app-text-primary);
+}
+
+.w-220 {
+  width: 220px;
+  max-width: 100%;
+}
+
+.w-280 {
+  width: 280px;
+  max-width: 100%;
+}
+
+.w-320 {
+  width: 320px;
+  max-width: 100%;
+}
+
+.w-360 {
+  width: 360px;
+  max-width: 100%;
+}
+
+.app-form--two-column {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+}
+
+.app-form--two-column :deep(.el-form-item) {
+  margin-right: 0;
+}
+
+.app-pagination {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.app-table :deep(.el-table__header th) {
+  font-weight: 700;
+}
+
+.app-table :deep(.row-highlight-warning) {
+  --el-table-tr-bg-color: rgba(255, 244, 229, 0.88);
+}
+
+.el-card {
+  border-radius: $radius-card;
+  box-shadow: $shadow-card;
+  border-color: var(--app-border-color);
+}
+
+.app-dialog .el-dialog {
+  max-width: 1000px;
+  width: min(1000px, calc(100vw - 32px));
+  max-height: 90vh;
+  margin: 5vh auto !important;
+  border-radius: $radius-dialog;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-dialog .el-dialog__header {
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.app-dialog .el-dialog__body {
+  padding: $padding-card;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.app-dialog .el-dialog__footer {
+  flex-shrink: 0;
+}
+
+@media (max-width: 992px) {
+  .app-form--two-column {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
